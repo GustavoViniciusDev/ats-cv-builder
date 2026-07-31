@@ -1,0 +1,22 @@
+[
+  {
+    "id": "resume-version-backend-node-typescript-v1",
+    "name": "Backend Node.js/TypeScript v1",
+    "profileId": "resume-profile-backend-node-typescript",
+    "language": "pt-BR",
+    "targetRole": "Backend Node.js/TypeScript",
+    "selectedVariantIds": [
+      "variant-alexandria-structured-services-default",
+      "variant-alexandria-rule-extraction-default",
+      "variant-alexandria-modernization-architecture-default",
+      "variant-alexandria-integrations-default",
+      "variant-alexandria-financial-sql-routines-default"
+    ],
+    "selectedSkillIds": ["skill-nodejs", "skill-typescript", "skill-fastify", "skill-apis-rest", "skill-postgresql", "skill-mysql", "skill-node-red", "skill-arquitetura-de-software", "skill-modernizacao-de-sistemas", "skill-git", "skill-docker"],
+    "selectedProjectIds": ["project-modernizacao-backend", "project-plataforma-autoatendimento", "project-plataforma-financeira"],
+    "selectedEducationIds": ["education-tecnico-desenvolvimento-sistemas"],
+    "selectedLanguageIds": ["language-portugues", "language-ingles"],
+    "createdAt": "2026-07-31T00:00:00.000Z",
+    "status": "ready"
+  }
+]

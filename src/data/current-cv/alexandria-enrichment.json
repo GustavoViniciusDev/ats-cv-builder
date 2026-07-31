@@ -1,0 +1,383 @@
+{
+  "source": {
+    "type": "user-confirmed",
+    "reference": "manual-alexandria-enrichment-2026-07"
+  },
+  "experienceId": "experience-alexandria",
+  "responsibilities": [
+    {
+      "id": "responsibility-alexandria-modernization-architecture",
+      "experienceId": "experience-alexandria",
+      "text": "Participação na definição de arquitetura, separação de responsabilidades e organização de serviços durante a modernização do backend.",
+      "technologies": ["Node.js", "TypeScript", "Fastify", "Node-RED"],
+      "competencies": ["Arquitetura de software", "Separação de responsabilidades", "Modernização de sistemas"],
+      "senioritySignals": ["architectural-decision-participation", "cross-system-impact-analysis"],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "responsibility-alexandria-legacy-rule-analysis",
+      "experienceId": "experience-alexandria",
+      "text": "Análise e extração de regras de negócio existentes nos flows do Node-RED para orientar a migração progressiva de serviços legados.",
+      "technologies": ["Node-RED"],
+      "competencies": ["Análise de sistemas legados", "Regras de negócio"],
+      "senioritySignals": ["legacy-system-analysis", "business-rule-clarification"],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "responsibility-alexandria-internal-platforms",
+      "experienceId": "experience-alexandria",
+      "text": "Desenvolvimento e evolução de sistemas internos para acompanhamento financeiro, pagamentos, inadimplência, faturamento, adesão, recorrência, usinas e indicadores operacionais.",
+      "technologies": ["Next.js", "Node.js", "Node-RED", "PostgreSQL"],
+      "competencies": ["Sistemas internos", "Indicadores operacionais"],
+      "senioritySignals": ["critical-system-maintenance", "cross-system-impact-analysis"],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "responsibility-alexandria-frontend-operations",
+      "experienceId": "experience-alexandria",
+      "text": "Desenvolvimento e manutenção de interfaces administrativas e operacionais integradas a APIs e serviços internos, incluindo tratamento de carregamento, erros e feedback das operações.",
+      "technologies": ["JavaScript", "React", "Next.js"],
+      "competencies": ["Integração frontend-backend", "Interfaces operacionais"],
+      "senioritySignals": ["cross-system-impact-analysis"],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "responsibility-alexandria-retention-flow",
+      "experienceId": "experience-alexandria",
+      "text": "Desenvolvimento e evolução de fluxo de cancelamento e retenção de clientes, incluindo regras de acordos de retenção.",
+      "technologies": [],
+      "competencies": ["Cancelamento", "Retenção de clientes", "Regras de negócio"],
+      "senioritySignals": ["business-rule-clarification", "critical-system-maintenance"],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "responsibility-alexandria-document-signature",
+      "experienceId": "experience-alexandria",
+      "text": "Atuação na evolução de fluxos de geração de documentos jurídicos, termos contratuais, assinatura digital e meios de pagamento.",
+      "technologies": [],
+      "competencies": ["Documentos jurídicos", "Assinatura digital", "Pagamentos"],
+      "senioritySignals": ["external-integration-design", "critical-system-maintenance"],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "responsibility-alexandria-integrations",
+      "experienceId": "experience-alexandria",
+      "text": "Desenvolvimento de APIs e integrações entre sistemas internos e externos relacionados a pagamentos, assinatura digital, WhatsApp, documentos, cobrança e armazenamento de arquivos.",
+      "technologies": ["REST APIs", "Node.js", "TypeScript"],
+      "competencies": ["Integrações de sistemas", "Tratamento de falhas", "Rastreamento de eventos"],
+      "senioritySignals": ["external-integration-design", "cross-system-impact-analysis"],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "responsibility-alexandria-data-automation",
+      "experienceId": "experience-alexandria",
+      "text": "Criação de fluxos automatizados para coleta e processamento de dados enviados por clientes, incluindo arquivos CSV, anexos e webhooks.",
+      "technologies": ["Node.js", "Node-RED"],
+      "competencies": ["Automação de processos", "Validação de arquivos", "Webhooks"],
+      "senioritySignals": ["external-integration-design", "critical-system-maintenance"],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "responsibility-alexandria-financial-data",
+      "experienceId": "experience-alexandria",
+      "text": "Criação e manutenção de consultas SQL em PostgreSQL e MySQL para acordos, faturas, vendas, termos, pagamentos e atendimentos.",
+      "technologies": ["PostgreSQL", "MySQL"],
+      "competencies": ["Consultas SQL", "Dados financeiros", "Relatórios operacionais"],
+      "senioritySignals": ["critical-system-maintenance", "cross-system-impact-analysis"],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "responsibility-alexandria-quality-analysis",
+      "experienceId": "experience-alexandria",
+      "text": "Investigação de problemas em sistemas legados, análise de impacto antes de alterações em regras críticas e decomposição de demandas complexas.",
+      "technologies": ["Docker", "Git", "Linux"],
+      "competencies": ["Análise de impacto", "Investigação de problemas", "Decomposição de demandas"],
+      "senioritySignals": ["legacy-system-analysis", "complex-demand-decomposition", "critical-system-maintenance"],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "responsibility-alexandria-authentication-access",
+      "experienceId": "experience-alexandria",
+      "text": "Desenvolvimento e manutenção de autenticação, controle de acesso e regras de autorização em sistemas internos.",
+      "technologies": [],
+      "competencies": ["Autenticação", "Controle de acesso", "Autorização"],
+      "senioritySignals": ["business-rule-clarification", "critical-system-maintenance"],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "responsibility-alexandria-scheduled-routines",
+      "experienceId": "experience-alexandria",
+      "text": "Desenvolvimento e manutenção de rotinas agendadas para atualização, processamento e consolidação de dados operacionais e financeiros.",
+      "technologies": [],
+      "competencies": ["Rotinas agendadas", "Processamento de dados", "Consolidação financeira"],
+      "senioritySignals": ["critical-system-maintenance", "cross-system-impact-analysis"],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "responsibility-alexandria-business-rules-collaboration",
+      "experienceId": "experience-alexandria",
+      "text": "Levantamento e revisão de regras de negócio com áreas não técnicas antes da implementação de alterações em fluxos críticos.",
+      "technologies": [],
+      "competencies": ["Levantamento de requisitos", "Revisão de regras de negócio", "Colaboração multidisciplinar"],
+      "senioritySignals": ["business-rule-clarification", "cross-system-impact-analysis", "complex-demand-decomposition"],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    }
+  ],
+  "achievements": [
+    {
+      "id": "achievement-alexandria-rule-extraction",
+      "experienceId": "experience-alexandria",
+      "approvedText": {"text": "Análise e extração de regras de negócio dos flows do Node-RED para orientar a migração progressiva de serviços legados.", "verified": true, "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}},
+      "technologies": ["Node-RED"],
+      "tags": [],
+      "competencies": ["Análise de regras de negócio", "Migração de sistemas legados"],
+      "sectors": [],
+      "senioritySignals": ["legacy-system-analysis", "business-rule-clarification"],
+      "relatedAchievementIds": ["achievement-alexandria-1"],
+      "initiativeIds": ["initiative-alexandria-backend-modernization"],
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"},
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}
+    },
+    {
+      "id": "achievement-alexandria-structured-services",
+      "experienceId": "experience-alexandria",
+      "approvedText": {"text": "Desenvolvimento de serviços backend estruturados com Node.js, TypeScript e Fastify durante a modernização da plataforma.", "verified": true, "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}},
+      "technologies": ["Node.js", "TypeScript", "Fastify"],
+      "tags": [],
+      "competencies": ["Separação de responsabilidades", "Organização de serviços"],
+      "sectors": [],
+      "senioritySignals": ["architectural-decision-participation", "cross-system-impact-analysis"],
+      "relatedAchievementIds": ["achievement-alexandria-1"],
+      "initiativeIds": ["initiative-alexandria-backend-modernization"],
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"},
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}
+    },
+    {
+      "id": "achievement-alexandria-internal-modules",
+      "experienceId": "experience-alexandria",
+      "approvedText": {"text": "Desenvolvimento de módulos internos para acompanhamento financeiro, pagamentos, inadimplência, adesão, recorrência, usinas e indicadores operacionais.", "verified": true, "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}},
+      "technologies": ["Next.js", "Node.js", "Node-RED", "PostgreSQL"],
+      "tags": [],
+      "competencies": ["CRM", "Sistemas internos", "Indicadores operacionais"],
+      "sectors": [],
+      "senioritySignals": ["critical-system-maintenance", "cross-system-impact-analysis"],
+      "relatedAchievementIds": ["achievement-alexandria-2"],
+      "initiativeIds": ["initiative-alexandria-internal-platforms"],
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"},
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}
+    },
+    {
+      "id": "achievement-alexandria-access-profiles",
+      "experienceId": "experience-alexandria",
+      "approvedText": {"text": "Implementação de perfis de acesso, permissões e regras específicas por tipo de usuário em sistemas internos.", "verified": true, "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}},
+      "technologies": [],
+      "tags": [],
+      "competencies": ["Perfis de acesso", "Permissões", "Regras por tipo de usuário"],
+      "sectors": [],
+      "senioritySignals": ["business-rule-clarification", "critical-system-maintenance"],
+      "relatedAchievementIds": ["achievement-alexandria-2"],
+      "initiativeIds": ["initiative-alexandria-internal-platforms"],
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"},
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}
+    },
+    {
+      "id": "achievement-alexandria-retention-agreements",
+      "experienceId": "experience-alexandria",
+      "approvedText": {"text": "Desenvolvimento de regras de acordos de retenção e tratamento de acordos inadimplentes e quebra de fidelidade.", "verified": true, "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}},
+      "technologies": [],
+      "tags": [],
+      "competencies": ["Acordos de retenção", "Regras de negócio"],
+      "sectors": [],
+      "senioritySignals": ["business-rule-clarification", "critical-system-maintenance"],
+      "relatedAchievementIds": ["achievement-alexandria-4"],
+      "initiativeIds": ["initiative-alexandria-cancellation-retention"],
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"},
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}
+    },
+    {
+      "id": "achievement-alexandria-document-controls",
+      "experienceId": "experience-alexandria",
+      "approvedText": {"text": "Implementação de controles de geração, expiração e limite de tentativas para documentos e validações manuais de assinatura.", "verified": true, "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}},
+      "technologies": [],
+      "tags": [],
+      "competencies": ["Controle de etapas", "Validação manual", "Documentos contratuais"],
+      "sectors": [],
+      "senioritySignals": ["external-integration-design", "critical-system-maintenance"],
+      "relatedAchievementIds": ["achievement-alexandria-4"],
+      "initiativeIds": ["initiative-alexandria-cancellation-retention"],
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"},
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}
+    },
+    {
+      "id": "achievement-alexandria-identity-score-flow",
+      "experienceId": "experience-alexandria",
+      "approvedText": {"text": "Implementação de regras de validação de identidade, incluindo análise de score e controle de etapas, status e eventos do atendimento.", "verified": true, "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}},
+      "technologies": [],
+      "tags": [],
+      "competencies": ["Validação de identidade", "Controle de status", "Eventos de atendimento"],
+      "sectors": [],
+      "senioritySignals": ["business-rule-clarification", "cross-system-impact-analysis"],
+      "relatedAchievementIds": ["achievement-alexandria-4"],
+      "initiativeIds": ["initiative-alexandria-cancellation-retention"],
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"},
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}
+    },
+    {
+      "id": "achievement-alexandria-integration-resilience",
+      "experienceId": "experience-alexandria",
+      "approvedText": {"text": "Implementação de integrações e webhooks com tratamento de falhas, controle de estados intermediários e rastreamento de eventos entre sistemas.", "verified": true, "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}},
+      "technologies": ["REST APIs", "Node.js", "TypeScript"],
+      "tags": [],
+      "competencies": ["Integrações", "Webhooks", "Tratamento de falhas"],
+      "sectors": [],
+      "senioritySignals": ["external-integration-design", "cross-system-impact-analysis"],
+      "relatedAchievementIds": ["achievement-alexandria-2", "achievement-alexandria-4"],
+      "initiativeIds": ["initiative-alexandria-integrations"],
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"},
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}
+    },
+    {
+      "id": "achievement-alexandria-client-data-processing",
+      "experienceId": "experience-alexandria",
+      "approvedText": {"text": "Criação de fluxos automatizados para coleta e processamento de dados enviados por clientes, incluindo arquivos CSV e anexos.", "verified": true, "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}},
+      "technologies": ["Node.js", "Node-RED"],
+      "tags": [],
+      "competencies": ["Automação de processos", "Processamento de arquivos", "Validação de anexos"],
+      "sectors": [],
+      "senioritySignals": ["external-integration-design", "critical-system-maintenance"],
+      "initiativeIds": ["initiative-alexandria-integrations"],
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"},
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}
+    },
+    {
+      "id": "achievement-alexandria-financial-sql-routines",
+      "experienceId": "experience-alexandria",
+      "approvedText": {"text": "Desenvolvimento de consultas SQL complexas e rotinas de atualização e consolidação de dados financeiros.", "verified": true, "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}},
+      "technologies": ["PostgreSQL", "MySQL"],
+      "tags": [],
+      "competencies": ["Consultas SQL", "Consolidação de dados", "Dados financeiros"],
+      "sectors": [],
+      "senioritySignals": ["critical-system-maintenance", "cross-system-impact-analysis"],
+      "relatedAchievementIds": ["achievement-alexandria-2"],
+      "initiativeIds": ["initiative-alexandria-financial-data"],
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"},
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}
+    },
+    {
+      "id": "achievement-alexandria-operational-frontend",
+      "experienceId": "experience-alexandria",
+      "approvedText": {"text": "Desenvolvimento de telas administrativas e operacionais com formulários, tabelas, filtros, indicadores, timelines e controles de permissão.", "verified": true, "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}},
+      "technologies": ["React", "Next.js"],
+      "tags": [],
+      "competencies": ["Interfaces administrativas", "Controles de permissão", "Feedback operacional"],
+      "sectors": [],
+      "senioritySignals": ["cross-system-impact-analysis", "critical-system-maintenance"],
+      "relatedAchievementIds": ["achievement-alexandria-5"],
+      "initiativeIds": ["initiative-alexandria-internal-platforms"],
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"},
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"}
+    }
+  ],
+  "initiatives": [
+    {
+      "id": "initiative-alexandria-backend-modernization",
+      "experienceId": "experience-alexandria",
+      "name": "Modernização de backend",
+      "description": "Migração progressiva de serviços legados em Node-RED para serviços backend estruturados.",
+      "type": "initiative",
+      "status": "in-progress",
+      "responsibilityIds": ["responsibility-alexandria-modernization-architecture", "responsibility-alexandria-legacy-rule-analysis"],
+      "achievementIds": ["achievement-alexandria-1", "achievement-alexandria-rule-extraction", "achievement-alexandria-structured-services"],
+      "internalNoteIds": ["internal-note-alexandria-node-red-scale"],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "initiative-alexandria-internal-platforms",
+      "experienceId": "experience-alexandria",
+      "name": "CRM e plataformas internas",
+      "description": "Evolução de sistemas internos, módulos operacionais e interfaces administrativas.",
+      "type": "continuous-area",
+      "status": "in-progress",
+      "responsibilityIds": ["responsibility-alexandria-internal-platforms", "responsibility-alexandria-frontend-operations", "responsibility-alexandria-authentication-access", "responsibility-alexandria-business-rules-collaboration"],
+      "achievementIds": ["achievement-alexandria-2", "achievement-alexandria-3", "achievement-alexandria-internal-modules", "achievement-alexandria-access-profiles", "achievement-alexandria-operational-frontend"],
+      "metricIds": ["metric-alexandria-active-users"],
+      "internalNoteIds": [],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "initiative-alexandria-cancellation-retention",
+      "experienceId": "experience-alexandria",
+      "name": "Cancelamento e retenção",
+      "description": "Fluxo de cancelamento, retenção, documentos e validações relacionadas ao atendimento.",
+      "type": "continuous-area",
+      "status": "in-progress",
+      "responsibilityIds": ["responsibility-alexandria-retention-flow", "responsibility-alexandria-document-signature"],
+      "achievementIds": ["achievement-alexandria-4", "achievement-alexandria-retention-agreements", "achievement-alexandria-document-controls", "achievement-alexandria-identity-score-flow"],
+      "internalNoteIds": [],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "initiative-alexandria-integrations",
+      "experienceId": "experience-alexandria",
+      "name": "Integrações e automações",
+      "description": "Integrações entre sistemas, automações de dados e processamento de entradas de clientes.",
+      "type": "continuous-area",
+      "status": "in-progress",
+      "responsibilityIds": ["responsibility-alexandria-integrations", "responsibility-alexandria-data-automation"],
+      "achievementIds": ["achievement-alexandria-2", "achievement-alexandria-4", "achievement-alexandria-integration-resilience", "achievement-alexandria-client-data-processing"],
+      "internalNoteIds": [],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    },
+    {
+      "id": "initiative-alexandria-financial-data",
+      "experienceId": "experience-alexandria",
+      "name": "Dados e rotinas financeiras",
+      "description": "Consultas, atualizações e consolidação de dados relacionados a operações financeiras.",
+      "type": "continuous-area",
+      "status": "in-progress",
+      "responsibilityIds": ["responsibility-alexandria-financial-data", "responsibility-alexandria-quality-analysis", "responsibility-alexandria-scheduled-routines"],
+      "achievementIds": ["achievement-alexandria-2", "achievement-alexandria-financial-sql-routines"],
+      "internalNoteIds": [],
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    }
+  ],
+  "metrics": [
+    {
+      "id": "metric-alexandria-active-users",
+      "displayValue": "mais de 65 mil",
+      "subject": "usuários ativos",
+      "qualifier": "more-than",
+      "numericValue": 65000,
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "generalized"}
+    }
+  ],
+  "internalNotes": [
+    {
+      "id": "internal-note-alexandria-node-red-scale",
+      "experienceId": "experience-alexandria",
+      "initiativeId": "initiative-alexandria-backend-modernization",
+      "text": "O backend legado em Node-RED possui centenas de milhares de linhas quando exportado.",
+      "source": {"type": "user-confirmed", "reference": "manual-alexandria-enrichment-2026-07"},
+      "review": {"factuallyVerified": true, "editorialStatus": "draft", "confidence": "high", "visibility": "internal"}
+    }
+  ]
+}

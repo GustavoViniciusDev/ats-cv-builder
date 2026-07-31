@@ -1,0 +1,13 @@
+[
+  {
+    "id": "resume-profile-backend-node-typescript",
+    "name": "Backend Node.js/TypeScript",
+    "language": "pt-BR",
+    "targetTitles": ["Desenvolvedor Backend", "Backend Engineer", "Software Engineer", "Desenvolvedor Node.js", "Desenvolvedor TypeScript"],
+    "preferredProfileTags": ["backend", "nodejs", "typescript", "api", "integrations", "software-architecture", "legacy-modernization", "databases"],
+    "preferredSkillIds": ["skill-nodejs", "skill-typescript", "skill-fastify", "skill-apis-rest", "skill-postgresql", "skill-mysql", "skill-node-red", "skill-arquitetura-de-software", "skill-modernizacao-de-sistemas", "skill-git", "skill-docker"],
+    "maxBulletsPerExperience": 5,
+    "maxTotalBullets": 12,
+    "review": {"factuallyVerified": true, "editorialStatus": "approved", "confidence": "high", "visibility": "public"}
+  }
+]
