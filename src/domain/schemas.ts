@@ -238,6 +238,12 @@ export const ResumeProfileSchema = z.object({
   preferredSkillIds: z.array(nonEmptyString),
   maxBulletsPerExperience: z.number().int().positive(),
   maxTotalBullets: z.number().int().positive(),
+  recommendedBulletsPerExperience: z.number().int().positive().default(5),
+  recommendedTotalBullets: z.number().int().positive().default(12),
+  hardMaxBulletsPerExperience: z.number().int().positive().default(10),
+  hardMaxTotalBullets: z.number().int().positive().default(30),
+  desiredPages: z.union([z.literal(1), z.literal(2), z.literal(0)]).default(0),
+  visualDensity: z.enum(['compact', 'comfortable', 'spacious']).default('comfortable'),
   review: ReviewMetadataSchema,
 });
 
@@ -275,6 +281,13 @@ export const ResumeBuilderConfigurationSchema = z.object({
   jobAdaptationAnalysis: z.unknown().optional(),
   approvedSuggestedHeadline: z.string().max(240).optional(),
   approvedSuggestedSummary: z.string().max(1200).optional(),
+  recommendedBulletsPerExperience: z.number().int().positive().optional(),
+  recommendedTotalBullets: z.number().int().positive().optional(),
+  hardMaxBulletsPerExperience: z.number().int().positive().optional(),
+  hardMaxTotalBullets: z.number().int().positive().optional(),
+  desiredPages: z.union([z.literal(1), z.literal(2), z.literal(0)]).optional(),
+  visualDensity: z.enum(['compact', 'comfortable', 'spacious']).optional(),
+  hiddenExperienceIds: z.array(nonEmptyString).optional(),
 });
 
 export const JobAdaptationKeywordCoverageSchema = z.object({
@@ -282,6 +295,15 @@ export const JobAdaptationKeywordCoverageSchema = z.object({
   status: z.enum(['supported', 'partially-supported', 'unsupported']),
   sourceIds: z.array(nonEmptyString).max(20),
   explanation: nonEmptyString.max(500),
+});
+
+export const SuggestedExperienceBulletSchema = z.object({
+  sourceEntityId: nonEmptyString,
+  sourceEntityType: EditorialVariantSourceEntityTypeSchema,
+  text: nonEmptyString.max(1000),
+  supportedByIds: z.array(nonEmptyString).min(1).max(20),
+  keywords: z.array(nonEmptyString.max(120)).max(30),
+  reviewRequired: z.literal(true),
 });
 
 export const JobAdaptationVacancyAnalysisSchema = z.object({
@@ -311,6 +333,7 @@ export const JobAdaptationSchema = z.object({
   suggestedSummary: z.string().max(1200).optional(),
   keywordCoverage: z.array(JobAdaptationKeywordCoverageSchema).max(200),
   warnings: z.array(nonEmptyString.max(500)).max(50),
+  suggestedExperienceBullets: z.array(SuggestedExperienceBulletSchema).max(50).optional(),
 });
 
 export const ResumeProfilesSchema = z.array(ResumeProfileSchema);
@@ -412,6 +435,7 @@ export type ResumeProfile = z.infer<typeof ResumeProfileSchema>;
 export type ResumeVersion = z.infer<typeof ResumeVersionSchema>;
 export type ResumeBuilderConfiguration = z.infer<typeof ResumeBuilderConfigurationSchema>;
 export type JobAdaptation = z.infer<typeof JobAdaptationSchema>;
+export type SuggestedExperienceBullet = z.infer<typeof SuggestedExperienceBulletSchema>;
 export type ResumeDocument = z.infer<typeof ResumeDocumentSchema>;
 export type AlexandriaEnrichment = z.infer<typeof AlexandriaEnrichmentSchema>;
 export type JobProfile = z.infer<typeof JobProfileSchema>;

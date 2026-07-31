@@ -19,6 +19,34 @@ export type ResumeBuilderData = {
   versions?: ResumeVersion[];
 };
 
+export type BulletLimitStatus = {
+  selectedTotal: number;
+  recommendedTotal: number;
+  hardMaxTotal: number;
+  recommendedPerExperience: number;
+  hardMaxPerExperience: number;
+  exceededRecommended: boolean;
+  exceededHardMax: boolean;
+  warnings: string[];
+};
+
+export function getBulletLimitStatus(configuration: ResumeBuilderConfiguration, data: ResumeBuilderData): BulletLimitStatus {
+  const profile = data.profiles.find((item) => item.id === configuration.profileId) ?? data.profiles[0];
+  const recommendedTotal = configuration.recommendedTotalBullets ?? profile.recommendedTotalBullets;
+  const hardMaxTotal = configuration.hardMaxTotalBullets ?? profile.hardMaxTotalBullets;
+  const recommendedPerExperience = configuration.recommendedBulletsPerExperience ?? profile.recommendedBulletsPerExperience;
+  const hardMaxPerExperience = configuration.hardMaxBulletsPerExperience ?? profile.hardMaxBulletsPerExperience;
+  const selectedTotal = configuration.selectedVariantIds.length + configuration.selectedAchievementIds.length;
+  const warnings = selectedTotal > recommendedTotal ? [`${selectedTotal} bullets selecionados; o recomendado é ${recommendedTotal}.`] : [];
+  const experienceCounts = new Map<string, number>();
+  const achievements = new Map([...data.resume.achievements, ...data.enrichment.achievements].map((item) => [item.id, item] as const));
+  data.variants.variants.forEach((variant) => { if (!configuration.selectedVariantIds.includes(variant.id)) return; const experienceId = variant.sourceEntityType === 'achievement' ? achievements.get(variant.sourceEntityId)?.experienceId : data.enrichment.responsibilities.find((item) => item.id === variant.sourceEntityId)?.experienceId; if (experienceId) experienceCounts.set(experienceId, (experienceCounts.get(experienceId) ?? 0) + 1); });
+  configuration.selectedAchievementIds.forEach((id) => { const experienceId = achievements.get(id)?.experienceId; if (experienceId) experienceCounts.set(experienceId, (experienceCounts.get(experienceId) ?? 0) + 1); });
+  experienceCounts.forEach((count, experienceId) => { if (count > recommendedPerExperience) warnings.push(`${experienceId} tem ${count} bullets; o recomendado por experiência é ${recommendedPerExperience}.`); });
+  if (selectedTotal > hardMaxTotal) warnings.push(`O máximo absoluto é ${hardMaxTotal} bullets.`);
+  return { selectedTotal, recommendedTotal, hardMaxTotal, recommendedPerExperience, hardMaxPerExperience, exceededRecommended: selectedTotal > recommendedTotal, exceededHardMax: selectedTotal > hardMaxTotal, warnings };
+}
+
 export function validateBuilderConfiguration(
   configuration: unknown,
   data: ResumeBuilderData,
@@ -66,8 +94,9 @@ export function validateBuilderConfiguration(
     const experienceId = achievementMap.get(id)?.experienceId;
     if (experienceId) counts.set(experienceId, (counts.get(experienceId) ?? 0) + 1);
   }
-  if (parsed.selectedVariantIds.length + parsed.selectedAchievementIds.length > profile.maxTotalBullets) throw new Error('A configuração excede o limite total de bullets.');
-  counts.forEach((count, experienceId) => { if (count > profile.maxBulletsPerExperience) throw new Error(`A experiência ${experienceId} excede o limite de bullets.`); });
+  const limits = getBulletLimitStatus(parsed, data);
+  if (limits.exceededHardMax) throw new Error(`A configuração excede o máximo absoluto de ${limits.hardMaxTotal} bullets.`);
+  counts.forEach((count, experienceId) => { if (count > limits.hardMaxPerExperience) throw new Error(`A experiência ${experienceId} excede o máximo absoluto de ${limits.hardMaxPerExperience} bullets.`); });
   return parsed;
 }
 
@@ -102,6 +131,7 @@ export function buildResumeDocumentFromConfiguration(
     parsed.company,
     parsed.approvedSuggestedHeadline,
     parsed.approvedSuggestedSummary,
+    parsed.hiddenExperienceIds,
   );
   return { configuration: parsed, document };
 }
@@ -126,6 +156,13 @@ export function makeDefaultBuilderConfiguration(data: ResumeBuilderData): Resume
     selectedProjectIds: baseVersion?.selectedProjectIds ?? data.resume.projects.map((item) => item.id),
     selectedEducationIds: baseVersion?.selectedEducationIds ?? data.resume.education.map((item) => item.id),
     selectedLanguageIds: baseVersion?.selectedLanguageIds ?? data.resume.languages.map((item) => item.id),
+    recommendedBulletsPerExperience: profile.recommendedBulletsPerExperience,
+    recommendedTotalBullets: profile.recommendedTotalBullets,
+    hardMaxBulletsPerExperience: profile.hardMaxBulletsPerExperience,
+    hardMaxTotalBullets: profile.hardMaxTotalBullets,
+    desiredPages: profile.desiredPages,
+    visualDensity: profile.visualDensity,
+    hiddenExperienceIds: [],
     createdAt: now,
     updatedAt: now,
   });

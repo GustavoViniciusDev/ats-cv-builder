@@ -20,10 +20,11 @@ test('edita, salva e recarrega uma versão local', async ({ page }) => {
   const firstBullet = page.getByLabel('Personalizar currículo').getByText('Desenvolvimento de serviços de backend com Node.js, TypeScript e Fastify', { exact: false });
   await expect(firstBullet).toBeVisible();
   await firstBullet.locator('..').locator('input[type="checkbox"]').uncheck();
+  await page.getByText(/^Skills \(/).click();
   await page.getByLabel('Pesquisar skills').fill('Docker');
   await page.getByLabel('Docker').check();
   await page.getByRole('button', { name: 'Salvar', exact: true }).click();
-  await expect(page.getByText('Versão salva localmente.', { exact: false })).toBeVisible();
+  await expect(page.getByText('Versão salva.', { exact: false })).toBeVisible();
   await page.reload();
   await page.getByLabel('Versões salvas').selectOption({ label: 'Backend Node.js/TypeScript v1' });
   await expect(page.getByText('Backend Engineer')).toBeVisible();

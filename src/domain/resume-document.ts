@@ -18,13 +18,15 @@ export function buildResumeDocument(
   company?: string,
   headlineOverride?: string,
   summaryOverride?: string,
+  hiddenExperienceIds: string[] = [],
 ): ResumeDocument {
   const selected = selectResumeVariants(profile, editorialData, version.selectedVariantIds)
     .filter(({ variant }) => version.selectedVariantIds.includes(variant.id));
   const selectedByExperience = new Map([[editorialData.experienceId, selected.map(({ variant }) => variant.text)]]);
   const companies = new Map(resume.companies.map((company) => [company.id, company]));
   const experiences = [...resume.experiences].sort((left, right) => right.startDate.localeCompare(left.startDate));
-  const documentExperiences = experiences.map((experience) => {
+  const hidden = new Set(hiddenExperienceIds);
+  const documentExperiences = experiences.filter((experience) => !hidden.has(experience.id)).map((experience) => {
     const company = companies.get(experience.companyId);
     const variantBullets = selectedByExperience.get(experience.id);
     const factualIds = selectedAchievementIds ? new Set(selectedAchievementIds) : undefined;
