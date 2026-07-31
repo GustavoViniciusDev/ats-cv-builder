@@ -27,7 +27,8 @@ describe('resume builder configuration', () => {
     const configuration = makeDefaultBuilderConfiguration(resumeBuilderData);
     const changed = { ...configuration, selectedVariantIds: [...configuration.selectedVariantIds].reverse() };
     expect(buildResumeDocumentFromConfiguration(changed, resumeBuilderData).document.experiences[0].bullets[0]).toContain('consultas SQL');
-    expect(() => validateBuilderConfiguration({ ...configuration, selectedVariantIds: [...configuration.selectedVariantIds, 'variant-alexandria-integration-resilience-default'], selectedAchievementIds: [] }, resumeBuilderData)).toThrow('excede o limite');
+    expect(() => validateBuilderConfiguration({ ...configuration, selectedVariantIds: [...configuration.selectedVariantIds, 'variant-alexandria-integration-resilience-default'], selectedAchievementIds: [], hardMaxTotalBullets: 30 }, resumeBuilderData)).not.toThrow();
+    expect(() => validateBuilderConfiguration({ ...configuration, hardMaxTotalBullets: 5 }, resumeBuilderData)).toThrow('máximo absoluto');
     expect(safePdfFilename('Gustavo Vinicius', 'Backend Node.js/TypeScript', 'Empresa X')).toBe('gustavo-vinicius-backend-node-js-typescript-empresa-x.pdf');
   });
 });

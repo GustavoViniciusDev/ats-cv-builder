@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { resumeBuilderData } from '../data/current-cv/resume-builder-data';
-import { buildPublicCatalog, generateChatGptPrompt, validateJobAdaptation } from './job-adaptation';
+import { buildPublicCatalog, extractAndParseJobAdaptationJson, generateChatGptPrompt, prepareJobAdaptationImport, validateJobAdaptation } from './job-adaptation';
 import { makeDefaultBuilderConfiguration } from './resume-builder';
 import { JobAdaptationSchema, ResumeBuilderConfigurationSchema } from './schemas';
 
@@ -30,5 +30,19 @@ describe('job adaptation', () => {
     const parsed = ResumeBuilderConfigurationSchema.parse(old);
     expect(parsed.jobDescription).toBeUndefined();
     expect(JobAdaptationSchema.safeParse(valid).success).toBe(true);
+  });
+
+  it('extrai JSON puro, markdown, BOM e texto ao redor', () => {
+    for (const input of [JSON.stringify(valid), '```json\n' + JSON.stringify(valid) + '\n```', `\uFEFFantes\n${JSON.stringify(valid)}\ndepois`]) {
+      const result = extractAndParseJobAdaptationJson(input);
+      expect(result.parsedData).toEqual(valid);
+    }
+    expect(() => extractAndParseJobAdaptationJson(`${JSON.stringify(valid)} ${JSON.stringify(valid)}`)).toThrow('Mais de um objeto');
+  });
+
+  it('aplica referências inválidas tolerando apenas os itens válidos', () => {
+    const result = prepareJobAdaptationImport({ ...valid, selectedSkillIds: ['skill-nodejs', 'missing'] }, resumeBuilderData, 'tolerant');
+    expect(result.adaptation.selectedSkillIds).toEqual(['skill-nodejs']);
+    expect(result.ignoredIds).toContain('missing');
   });
 });
